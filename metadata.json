@@ -1,0 +1,10 @@
+
+{
+  "name": "BizPilot AI",
+  "description": "A futuristic AI-powered dashboard for Indian MSMEs featuring business-specific automation, WhatsApp integration, and business health monitoring.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

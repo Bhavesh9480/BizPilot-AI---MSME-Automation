@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BizPilot AI – MSME Business Automation Agent</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --neon-blue: #3b82f6;
+        --neon-cyan: #06b6d4;
+        --glass-bg: rgba(255, 255, 255, 0.65);
+      }
+      body {
+        margin: 0;
+        font-family: 'Space Grotesk', sans-serif;
+        background-color: #f8fafc;
+        color: #0f172a;
+        overflow-x: hidden;
+      }
+      /* Futuristic Grid Background */
+      .bg-blueprint {
+        background-image: 
+          radial-gradient(circle at 2px 2px, rgba(148, 163, 184, 0.1) 1px, transparent 0);
+        background-size: 24px 24px;
+      }
+      .cursor-none-app, .cursor-none-app * {
+        cursor: none !important;
+      }
+      @media (max-width: 1024px) {
+        .cursor-none-app, .cursor-none-app * {
+          cursor: auto !important;
+        }
+      }
+      .glass {
+        background: var(--glass-bg);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+      .glass-dark {
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      /* Border Beam Animation */
+      @keyframes border-beam {
+        0% { offset-distance: 0%; }
+        100% { offset-distance: 100%; }
+      }
+      .glow-text {
+        text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+      }
+      .bg-mesh-light {
+        background-image: 
+          radial-gradient(at 0% 0%, hsla(199, 100%, 95%, 1) 0, transparent 50%), 
+          radial-gradient(at 50% 0%, hsla(215, 100%, 98%, 1) 0, transparent 50%), 
+          radial-gradient(at 100% 0%, hsla(262, 100%, 95%, 1) 0, transparent 50%);
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(59, 130, 246, 0.2);
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(59, 130, 246, 0.4);
+      }
+      /* Perspective Card Effect */
+      .perspective-container {
+        perspective: 1000px;
+      }
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react-dom": "https://esm.sh/react-dom@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.475.0",
+    "recharts": "https://esm.sh/recharts@^3.7.0",
+    "framer-motion": "https://esm.sh/framer-motion@^12.29.0",
+    "firebase/app": "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js",
+    "firebase/auth": "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-mesh-light bg-blueprint">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
