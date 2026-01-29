@@ -1,4 +1,4 @@
-import { MunimJiAgent } from "./geminiService";
+
 import { User, BusinessProfile, InvoiceRecord, GstRecord } from "./models";
 import { BusinessType } from "./types";
 
@@ -118,8 +118,7 @@ class BizPilotBackend {
 			// Fallback to client-side agentic briefing only if really needed,
 			// but preferably we want the backend.
 			// Keeping this strictly for AI fallback, not data fallback.
-			const briefing = await MunimJiAgent.getProactiveBriefing(businessData);
-			return briefing.greeting;
+			throw new Error("Backend AI service unavailable");
 		}
 	}
 
@@ -182,15 +181,10 @@ class BizPilotBackend {
 			const record = await response.json();
 			return record;
 		} catch (err) {
-			console.warn(
-				"FastAPI OCR Node offline, failing over to Direct Gemini Pro.",
-			);
+			
 			// Fallback: Direct frontend-to-Gemini call if backend processing fails
-			return await MunimJiAgent.analyzeInvoice(
-				base64Image,
-				mimeType,
-				auditHints,
-			);
+			console.warn("Backend OCR service unavailable");
+			throw new Error("Backend OCR service unavailable");
 		}
 	}
 
@@ -211,19 +205,8 @@ class BizPilotBackend {
 				thoughtSignature: data.thoughtSignature,
 			};
 		} catch (err) {
-			console.warn(
-				"Backend Logic Node offline, failing over to Direct Gemini Flash.",
-			);
-			// Fallback to client-side agent logic
-			const result = await MunimJiAgent.chatWithMunimJi(
-				transcript,
-				businessData,
-			);
-			return {
-				intent: "UNKNOWN", // Simplified for client fallback
-				reply: result.text,
-				thoughtSignature: "Local heuristic processing active.",
-			};
+			console.warn("Backend voice service unavailable");
+			throw new Error("Backend voice service unavailable");
 		}
 	}
 
